@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ספריית שינון משניות</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<div class="container">
+    <h1 style="text-align: center;">שינון משניות</h1>
+   <div id="selection-header" style="display:none; text-align:center; padding:15px; background:#2c3e50; color:white; border-radius:8px; margin-bottom:20px;">
+    <span id="current-path"></span>
+    <button onclick="backToMenu()" style="margin-right:15px; background:#e67e22; border:none; color:white; padding:5px 10px; cursor:pointer; border-radius:4px;">שינוי מסכת</button>
+</div>
+    <div class="seder-wrapper">
+    <button class="order-btn" onclick="showMasechtot('Zeraim')">סדר זרעים</button>
+    <div id="Zeraim-container" class="masechtot-grid"></div>
+</div>
+
+<div class="seder-wrapper">
+    <button class="order-btn" onclick="showMasechtot('Moed')">סדר מועד</button>
+    <div id="Moed-container" class="masechtot-grid"></div>
+</div>
+<div class="seder-wrapper">
+    <button class="order-btn" onclick="showMasechtot('Nashim')">סדר נשים</button>
+    <div id="Nashim-container" class="masechtot-grid"></div>
+</div>
+
+<div class="seder-wrapper">
+    <button class="order-btn" onclick="showMasechtot('Nezikin')">סדר נזיקין</button>
+    <div id="Nezikin-container" class="masechtot-grid"></div>
+</div>
+<div class="seder-wrapper">
+    <button class="order-btn" onclick="showMasechtot('Kodashim')">סדר קדשים</button>
+    <div id="Kodashim-container" class="masechtot-grid"></div>
+</div>
+
+<div class="seder-wrapper">
+    <button class="order-btn" onclick="showMasechtot('Tohorot')">סדר טהרות</button>
+    <div id="Tohorot-container" class="masechtot-grid"></div>
+</div>
+
+    <div id="masechetContainer" style="text-align: center; margin-bottom: 20px;"></div>
+    <div id="perekContainer" class="perek-container" style="display:flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px;"></div>
+    
+    <div id="currentSelectionTitle" style="text-align: center; font-weight: bold; margin-bottom: 10px;"></div>
+
+    <div class="controls" id="gameControls" style="display:none; justify-content: center; gap: 10px; margin-bottom: 20px;">
+        <span>מחק</span>
+        <input type="number" id="wordsToHide" value="3" min="1" style="width:55px; padding: 5px;">
+        <button class="action-btn hide-btn" onclick="removeRandomWords()">החל הסתרה</button>
+        <button class="action-btn reset-btn" onclick="resetMishna()">אפס</button>
+    </div>
+
+    <div id="mishnaDisplay" class="content" style="text-align: center; margin-bottom: 20px;">בחר סדר ומסכת כדי להתחיל</div>
+
+    <div id="inputArea" style="display:none; text-align: center;">
+        <input type="text" id="userInput" placeholder="השלם את המילה החסרה..." oninput="checkAnswer()" style="padding: 10px; width: 80%; max-width: 400px;">
+        
+    </div>
+</div>
+   <div id="feedback" style="margin-top:10px; font-weight:bold; font-size:24px;"></div>
+             <button id="nextMishnaBtn" style="display: none; margin: 15px auto; padding: 12px 24px; background-color: #27ae60; color: white; border: none; border-radius: 8px; font-size: 1.1rem;   font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+  למשנה הבאה ←
+            </button>  
+</body>
+</html>

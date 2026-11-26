@@ -1,0 +1,272 @@
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    margin: 0; 
+    padding: 20px; 
+    background-color: #2c3e50; /* כחול כהה עמוק */
+    color: #ecf0f1; 
+    direction: rtl; /* מבטיח יישור לימין לכל האפליקציה */
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    min-height: 100vh; 
+}
+
+.container { 
+    width: 100%; 
+    max-width: 800px; 
+    background: rgba(255, 255, 255, 0.05); 
+    padding: 25px; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+}
+
+/* 1. תיקון לחצני הסדרים והמסכתות - שיהיו אחידים */
+.order-btn, .masechet-btn { 
+    width: 100%; 
+    padding: 15px; 
+    margin-bottom: 8px;
+    border: none; 
+    text-align: right; 
+    cursor: pointer; 
+    font-size: 18px; 
+    font-weight: bold; 
+    border-radius: 8px; 
+    transition: all 0.3s ease;
+    display: block;
+}
+
+/* צבע נפרד לסדרים כדי להבדיל */
+.order-btn {
+    background: #34495e; 
+    color: #f1c40f; /* טקסט זהב לסדרים */
+    border-right: 5px solid #f1c40f;
+}
+
+/* צבע למסכתות */
+.masechet-btn { 
+    background: #2980b9; 
+    color: white; 
+    margin-right: 15px; /* הזחה קלה לימינה כדי להראות היררכיה */
+    width: calc(100% - 15px);
+}
+
+.order-btn:hover, .masechet-btn:hover {
+    filter: brightness(1.2);
+    transform: translateX(-5px); /* אפקט תזוזה קטן בימין */
+}
+
+/* 3. אזור בחירת המשניות - הופך ל"כרטיס" מסודר */
+#selection-area {
+    background: rgba(0, 0, 0, 0.2); 
+    padding: 20px; 
+    border-radius: 10px; 
+    margin: 20px 0;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.perek-container { 
+    padding: 10px; 
+    background: rgba(255,255,255,0.03); 
+    border-radius: 8px; 
+    margin-top: 5px;
+}
+
+.perek-btn { 
+    width: 100%; 
+    padding: 10px; 
+    background: #16a085; /* ירוק טורקיז לפרקים */
+    color: white; 
+    border: none;
+    text-align: right; 
+    cursor: pointer; 
+    margin-top: 5px; 
+    border-radius: 5px; 
+    font-size: 16px; 
+}
+
+/* 1. ביטול המלבן הלבן המעצבן ברקע */
+.mishna-list { 
+    display: none; /* נפתח רק בלחיצה */
+    background: none !important; /* ה-important מבטיח שהלבן יעלם סופית */
+    padding: 0;
+    margin: 5px 0; /* רווח קטן בין הפרקים */
+    width: 100%; /* גורם לרשימה לתפוס את כל רוחב המסך */
+}
+
+/* 2. הפיכת המשנה להעתק מדויק של הפרק */
+.mishna-item { 
+    width: 100%; 
+    padding: 10px 20px; /* אותו ריווח פנימי כמו בפרק */
+    background: #34495e; /* הצבע של הפרקים שאתה אוהב */
+    color: #ecf0f1; 
+    border: 1px solid #5d6d7e; 
+    text-align: right; 
+    cursor: pointer; 
+    margin-top: 5px; 
+    border-radius: 5px; 
+    font-size: 18px; 
+    box-sizing: border-box; /* מבטיח שהרוחב יהיה בדיוק 100% בלי לחרוג */
+    display: block; 
+}
+
+/* 3. אפקט המעבר (Hover) שיהיה זהה לפרק */
+.mishna-item:hover { 
+    background: #4e6a85; 
+}/* אזור המשנה והטקסט */
+.content { 
+    font-size: 26px; 
+    line-height: 1.8; 
+    margin: 20px 0; 
+    min-height: 120px; 
+    border-right: 5px solid #f1c40f; 
+    padding: 20px; 
+    background: rgba(0,0,0,0.4); 
+    border-radius: 0 10px 10px 0; 
+    color: #ecf0f1; 
+    text-align: right; 
+}
+
+/* תיבת הקלט והכפתורים למטה */
+input[type="text"] { 
+    width: 100%; 
+    padding: 15px; 
+    font-size: 20px; 
+    border-radius: 8px; 
+    border: 2px solid #3498db; 
+    background: #ecf0f1; 
+    color: #2c3e50; 
+    box-sizing: border-box; 
+    margin-bottom: 15px;
+}
+
+.controls { 
+    display: flex; 
+    gap: 10px; 
+    justify-content: center; 
+}
+
+.action-btn { 
+    flex: 1;
+    padding: 12px; 
+    cursor: pointer; 
+    border-radius: 30px; 
+    border: none; 
+    font-weight: bold; 
+    font-size: 16px;
+}
+
+.hide-btn { background: #27ae60; color: white; }
+.reset-btn { background: #e74c3c; color: white; }
+/* המכולה של המסכתות - הופכת לגריד */
+.masechtot-grid {
+    display: none; /* מוסתר כברירת מחדל */
+    display: grid; 
+    grid-template-columns: 1fr 1fr; /* שתי עמודות שוות */
+    gap: 10px; /* רווח בין הכפתורים */
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 0 0 10px 10px;
+    margin-bottom: 10px;
+}
+
+/* ביטול ההזחה שעשינו קודם למסכתות כי עכשיו הן בתוך גריד */
+.masechtot-grid .masechet-btn {
+    width: 100%;
+    margin-right: 0;
+    font-size: 16px; /* קצת יותר קטן כדי שייכנס יפה בשורה */
+    padding: 12px 5px;
+}
+.action-btn {
+    width: auto !important; /* מבטל את ההארכה לכל המסך */
+    padding: 10px 20px;
+    cursor: pointer;
+}
+@media (max-width: 600px) {
+    /* הגדלת טקסט המשנה שיהיה נוח לקריאה בנייד */
+    #mishnaDisplay {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        padding: 15px;
+}
+
+    /* הגדלת הכפתורים - בנייד קשה ללחוץ על כפתורים קטנים */
+ button {
+      width: 100%; /* כפתורים לרוחב כל המסך בנייד */
+      padding: 15px !important;
+      font-size: 1.1rem !important;
+      margin-bottom: 10px;
+}
+/* פנייה ישירה לכפתור בתוך ה-header של בחירת המסכת */
+#selection-header button {
+    display: block !important;    /* גורם לו לרדת שורה מתחת לטקסט */
+    width: 150px !important;      /* מקטין את הרוחב שלו למשהו סביר */
+    margin: 10px auto 0 !important; /* ממרכז אותו (auto) ומוסיף רווח מהטקסט שמעליו */
+    padding: 8px 12px !important; /* מקטין את העובי שלו */
+    float: none !important;       /* מבטל הצמדה לימין אם קיימת */
+}
+
+/* מוודא שהטקסט שמעליו גם ממורכז */
+#selection-header {
+    text-align: center !important;
+}
+ /* יישור שורת הבקרה בנייד */
+ #gameControls[style*="display: flex"] {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important; /* מונע ירידת שורה */
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        padding: 0 5px !important;
+        box-sizing: border-box;
+}
+
+    /* תיקון התיבה של המספר שתתאים בגובה לכפתורים */
+  #wordsToHide {
+        width: 45px !important;
+        min-width: 45px !important; /* מונע מהכפתורים למעוך אותה */
+        flex-shrink: 0 !important;   /* מבטיח שהיא לא תקטן לעולם */
+        height: 45px !important;
+        text-align: center !important;
+        font-size: 16px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+}
+    /* אם אתה רוצה שהכפתורים לא יתפסו 100% רוחב כשהם בתוך שורת הבקרה */
+   #gameControls button {
+        flex: 1 !important; 
+        min-width: 0 !important; /* מאפשר להם להתכווץ במידת הצורך */
+        padding: 12px 2px !important;
+        font-size: 0.9rem !important;
+        white-space: nowrap !important; /* מונע מהטקסט להישבר */
+        margin: 0 !important;
+}
+    /* התאמת תיבת הטקסט להקלדה נוחה */
+#userInput {
+        width: 90% !important;
+        font-size: 16px !important; /* חשוב: פונט פחות מ-16px גורם לאייפון לעשות זום אוטומטי מעצבן */
+}
+
+    /* התאמת אזור הסדרים */
+.seder-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+}
+/* עיצוב הודעת ה"אשריך" בנייד */
+#feedback {
+    width: 100% !important;
+    text-align: center !important;
+    white-space: nowrap !important; /* הקסם: מכריח את כל הטקסט להישאר בשורה אחת */
+    font-size: 1.1rem !important;  /* גודל טקסט בולט אבל לא מוגזם */
+    font-weight: bold !important;
+    margin: 10px 0 !important;
+    min-height: 1.5em; /* שומר מקום קבוע כדי שהדף לא "ייקפוץ" כשההודעה מופיעה */
+    color: #2ecc71; /* ירוק חזק וברור */
+    overflow: hidden; /* מבטיח שלא יהיו שאריות טקסט בורחות */
+    text-overflow: ellipsis; /* אם הטקסט ארוך מדי בטעות, הוא יסתיים ב... ולא יישבר */
+}
+
